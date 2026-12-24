@@ -2,16 +2,39 @@
 @import "tw-animate-css";
 @import "./comwit-tokens.css";
 
-/* Project theme: override comwit-tokens.css L0 values here, without editing components.
+/* 초대장의 색. 다른 분위기로 만들 때 여기부터 바꾼다. 화면 파일은 고치지 않아도 된다. */
+:root {
+  /* 종이, 답장 카드, 먹, 옅은 먹, 마른 꽃잎 */
+  --paper: #f3eee3;
+  --sheet: #fcfaf4;
+  --letter-ink: #2a2622;
+  --letter-quiet: #6a6156;
+  --letter-line: #d9d0c0;
+  --petal: #96534b;
 
-   :root {
-     --brand: #0b68ba;         Buttons, links, focus, and selection
-     --brand-strong: #08528f;  Hover
-     --radius-scale: 0.6;     Scale all radii
-   }
+  /* 단추와 관리자도 같은 색을 쓴다. */
+  --brand: #2a2622;
+  --brand-foreground: #fcfaf4;
+  --brand-strong: #4a433c;
+  --brand-ink: #6f3c35;
+  --brand-surface: #f3eae1;
+  --ring: #96534b;
+  --radius-scale: 0.3;
+  --glass-dense-opacity: 0.94;
+}
 
-   Put global element rules (button, h1, etc.) in @layer base. Unlayered rules
-   override Tailwind utilities and silently alter press states, focus rings, and fonts. */
+@theme inline {
+  --color-paper: var(--paper);
+  --color-sheet: var(--sheet);
+  --color-letter-ink: var(--letter-ink);
+  --color-quiet: var(--letter-quiet);
+  --color-letter-line: var(--letter-line);
+  --color-petal: var(--petal);
+  /* 한글은 마루 부리, 숫자와 영문은 리브레 캐슬론. */
+  --font-letter: "Maru Buri", "Nanum Myeongjo", "AppleMyungjo", serif;
+  --font-caslon: "Libre Caslon Text", "Maru Buri", serif;
+  --font-name: "Libre Caslon Display", "Maru Buri", serif;
+}
 
 @layer base {
   /* Always reserve the page scrollbar's space so layouts keep the same width whether or

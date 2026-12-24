@@ -1,0 +1,80 @@
+/* 유리 창의 자리와 크기를 덮어 화면 전체를 종이로 쓴다. */
+.viewer {
+  inset: 0 !important;
+  display: block !important;
+  width: auto !important;
+  max-width: none !important;
+  height: 100dvh;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  translate: none !important;
+  background: var(--paper) !important;
+  color: var(--letter-ink);
+}
+.reel {
+  display: flex;
+  height: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  outline: none;
+}
+.reel::-webkit-scrollbar {
+  display: none;
+}
+.reel figure {
+  flex: 0 0 100%;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  margin: 0;
+  padding: max(20px, env(safe-area-inset-top)) 0 calc(76px + env(safe-area-inset-bottom));
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+.reel img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: calc(100dvh - 116px - env(safe-area-inset-bottom));
+  object-fit: contain;
+}
+.bar {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  height: calc(64px + env(safe-area-inset-bottom));
+  padding: 0 12px env(safe-area-inset-bottom) 28px;
+  font-family: var(--font-caslon);
+  font-size: 16px;
+}
+.bar span {
+  margin-right: auto;
+}
+.bar button {
+  width: 48px;
+  height: 48px;
+}
+.bar svg {
+  width: 22px;
+  height: 22px;
+}
+.bar button:disabled {
+  opacity: 0.3;
+}
+@media (min-width: 1024px) {
+  .bar {
+    right: 24px;
+    left: 24px;
+  }
+  .bar button {
+    cursor: pointer;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reel {
+    scroll-behavior: auto;
+  }
+}

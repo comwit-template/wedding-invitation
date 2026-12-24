@@ -1,0 +1,556 @@
+/* 휴대폰이 먼저다. 넓은 화면에서는 왼쪽에 사진이 멈춰 있고 오른쪽에서 편지가 넘어간다. */
+.page {
+  --side: 28px;
+  /* 종이 결은 회색 사진이고 바탕색에 곱한다. 색만 바꿔도 결이 남는다. */
+  background: var(--paper) url('/paper.webp') center top / 420px auto;
+  background-blend-mode: multiply;
+  color: var(--letter-ink);
+  font-family: var(--font-letter);
+  font-weight: 300;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.letter {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 0 var(--side);
+}
+.section {
+  padding-top: 128px;
+  scroll-margin-top: -72px;
+}
+.bleed,
+.scene {
+  width: calc(100% + var(--side) * 2) !important;
+  max-width: none;
+  margin-inline: calc(var(--side) * -1);
+}
+
+/* 첫 장 */
+.cover {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 100svh;
+  padding: max(26px, env(safe-area-inset-top)) 0 38px;
+  text-align: center;
+}
+.mark {
+  min-height: 1.5em;
+  font-family: var(--font-caslon);
+  font-size: 17px;
+  font-style: italic;
+}
+.coverPhoto {
+  /* 화면의 60% 안에서 3:4 */
+  width: min(100% - 8px, 60svh * 0.75);
+  padding: 9px;
+  background: var(--sheet);
+  box-shadow:
+    0 0 0 1px rgb(74 60 40 / 0.05),
+    0 1px 2px rgb(74 60 40 / 0.12),
+    0 18px 36px -18px rgb(74 60 40 / 0.35);
+}
+.coverPhoto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: 50% 100%;
+  animation: develop 2.2s ease-out both;
+}
+.names {
+  font-family: var(--font-name);
+  font-size: clamp(33px, 9.2vw, 40px);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+.names span + span {
+  margin-left: 0.22em;
+}
+.names i {
+  font-family: var(--font-caslon);
+  font-size: 0.92em;
+  color: var(--petal);
+}
+.when {
+  margin-top: 14px;
+  color: var(--letter-quiet);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+/* 읽는 글 */
+.body {
+  margin-top: 26px;
+  font-size: 17px;
+  line-height: 2.05;
+  white-space: pre-line;
+  text-wrap: pretty;
+}
+.body + .bleed {
+  margin-top: 52px;
+}
+.hosts {
+  margin-top: 44px;
+}
+.hosts li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding: 18px 0 12px;
+}
+.hosts li + li {
+  border-top: 1px solid var(--letter-line);
+}
+.hosts p {
+  grid-column: 1 / -1;
+  color: var(--letter-quiet);
+  font-size: 15px;
+}
+.hosts strong {
+  min-height: 46px;
+  font-size: 21px;
+  font-weight: 300;
+  line-height: 46px;
+}
+.hosts small {
+  margin-right: 8px;
+  font-size: 15px;
+}
+.contact {
+  display: flex;
+  margin-right: -12px;
+}
+.contact a,
+.address button,
+.accounts button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  cursor: pointer;
+}
+.contact svg,
+.address svg,
+.accounts svg {
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.4;
+}
+
+/* 날짜 */
+.day {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  font-family: var(--font-name);
+}
+.day span {
+  font-size: clamp(104px, 31vw, 136px);
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+}
+.day small {
+  font-family: var(--font-letter);
+  font-size: 17px;
+  line-height: 1.7;
+  text-align: right;
+}
+.month {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-top: 46px;
+  border-top: 1px solid var(--letter-line);
+  padding-top: 18px;
+  text-align: center;
+}
+.month i {
+  padding-bottom: 10px;
+  color: var(--letter-quiet);
+  font-size: 14px;
+  font-style: normal;
+}
+.month span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 47px;
+  font-family: var(--font-caslon);
+  font-size: 16px;
+}
+.month img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 62px;
+  max-width: none;
+  height: auto;
+  translate: -50% -50%;
+  rotate: 122deg;
+  mix-blend-mode: multiply;
+}
+.month [data-day='true'] {
+  isolation: auto;
+  font-size: 18px;
+}
+.note {
+  margin-top: 22px;
+  color: var(--letter-quiet);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* 사진첩: 자르지 않는다 */
+.gallery {
+  display: grid;
+  gap: 10px;
+  margin-inline: calc(var(--side) * -1);
+}
+.row {
+  display: flex;
+  gap: 10px;
+}
+.row button {
+  display: block;
+  min-width: 0;
+  cursor: zoom-in;
+}
+.row[data-look='pair'] {
+  padding-inline: 10px;
+}
+.row[data-look='left'] {
+  padding-right: 24%;
+}
+.row[data-look='right'] {
+  padding-left: 24%;
+}
+
+/* 오시는 길 */
+.scene {
+  margin-bottom: 44px;
+}
+.hall {
+  margin-top: 6px;
+  color: var(--letter-quiet);
+  font-size: 16px;
+}
+.address {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 24px;
+  margin-right: -12px;
+}
+.address address {
+  font-size: 17px;
+  font-style: normal;
+  line-height: 1.8;
+}
+.address address a {
+  display: block;
+  color: var(--letter-quiet);
+  font-size: 15px;
+}
+.maps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 20px;
+  border-block: 1px solid var(--letter-line);
+}
+.maps a {
+  display: grid;
+  place-items: center;
+  min-height: 54px;
+  font-size: 15px;
+}
+.maps a + a {
+  border-left: 1px solid var(--letter-line);
+}
+.maps + .bleed {
+  margin-top: 44px;
+}
+.guides {
+  display: grid;
+  gap: 18px;
+  margin-top: 34px;
+  font-size: 16px;
+  line-height: 1.8;
+}
+.guides div {
+  display: grid;
+  grid-template-columns: 4.4em 1fr;
+}
+.guides dt {
+  color: var(--letter-quiet);
+}
+
+/* 마음 전하실 곳 */
+.groups {
+  margin-top: 26px;
+  border-top: 1px solid var(--letter-line);
+}
+.groups > * {
+  border-bottom: 1px solid var(--letter-line);
+}
+.groupLabel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 60px;
+  font-size: 18px;
+  cursor: pointer;
+}
+.groupLabel svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.4;
+  transition: rotate 240ms;
+}
+.groupLabel[data-state='open'] svg {
+  rotate: 180deg;
+}
+.accounts {
+  padding-bottom: 14px;
+}
+.accounts li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-right: -12px;
+  padding: 6px 0;
+  font-size: 17px;
+}
+.accounts span {
+  display: block;
+  color: var(--letter-quiet);
+  font-family: var(--font-caslon);
+  font-size: 15px;
+}
+
+/* 맺음말 */
+.closing {
+  padding: 128px 0 calc(112px + env(safe-area-inset-bottom));
+  text-align: center;
+}
+.closing .body {
+  margin-top: 46px;
+}
+.closing .mark {
+  margin-top: 72px;
+}
+.outline {
+  min-height: 54px;
+  margin-top: 30px;
+  padding: 0 34px;
+  border: 1px solid var(--letter-ink);
+  font-size: 17px;
+  cursor: pointer;
+}
+.sample {
+  margin-top: 10px;
+  color: var(--letter-quiet);
+  font-size: 14px;
+}
+
+/* 휴대폰 아래 줄 */
+.dock {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 18px calc(12px + env(safe-area-inset-bottom)) var(--side);
+  border-top: 1px solid var(--letter-line);
+  background: var(--sheet);
+  translate: 0 100%;
+  visibility: hidden;
+  transition:
+    translate 380ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    visibility 380ms;
+}
+.dock[data-shown='true'] {
+  translate: 0 0;
+  visibility: visible;
+}
+.dock p {
+  font-size: 14px;
+  line-height: 1.55;
+}
+.dock a {
+  display: grid;
+  place-items: center;
+  min-width: 138px;
+  min-height: 50px;
+  padding: 0 22px;
+  background: var(--letter-ink);
+  color: var(--sheet);
+  font-size: 17px;
+}
+
+.stage,
+.index {
+  display: none;
+}
+
+@media (min-width: 700px) and (max-width: 1023px) {
+  .coverPhoto {
+    width: min(100%, 60svh * 0.75);
+  }
+}
+
+@media (min-width: 1024px) {
+  .page {
+    --side: 0px;
+    display: grid;
+    grid-template-columns: 56fr 44fr;
+  }
+  .stage {
+    position: sticky;
+    top: 0;
+    display: grid;
+    place-items: center;
+    height: 100dvh;
+  }
+  /* 사진은 언제나 4:5 다. 화면 높이와 왼쪽 폭 가운데 작은 쪽에 맞춘다. */
+  .print {
+    position: relative;
+    height: min(100dvh - 72px, (56vw - 88px) * 1.25);
+    aspect-ratio: 4 / 5;
+    background: var(--sheet);
+    box-shadow:
+      0 0 0 11px var(--sheet),
+      0 0 0 12px rgb(74 60 40 / 0.06),
+      0 2px 4px 11px rgb(74 60 40 / 0.1),
+      0 34px 60px -24px rgb(74 60 40 / 0.45);
+  }
+  .print img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 900ms ease;
+  }
+  .print img[data-shown='true'] {
+    opacity: 1;
+  }
+  .print img:first-child {
+    animation: develop 2.2s ease-out;
+  }
+  .letter {
+    width: 400px;
+    margin: 0 0 0 clamp(20px, 2.6vw, 72px);
+    padding: 0;
+  }
+  .coverPhoto,
+  .scene {
+    display: none;
+  }
+  .cover {
+    height: 100dvh;
+    min-height: 560px;
+    align-items: flex-start;
+    padding: 36px 0 34px;
+    text-align: left;
+  }
+  .names {
+    display: grid;
+    font-size: clamp(72px, 6.2vw, 108px);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+  }
+  .names span + span {
+    margin: 0;
+  }
+  .names i {
+    display: block;
+    line-height: 0.95;
+  }
+  .when {
+    margin-top: 34px;
+    font-size: 16px;
+  }
+  .section {
+    padding-top: 168px;
+    scroll-margin-top: -96px;
+  }
+  .day span {
+    font-size: 136px;
+  }
+  .index {
+    position: fixed;
+    top: 50%;
+    right: 34px;
+    display: grid;
+    gap: 2px;
+    translate: 0 -50%;
+    text-align: right;
+  }
+  .index a {
+    padding: 7px 0;
+    color: var(--letter-quiet);
+    font-size: 14px;
+    transition: color 200ms;
+  }
+  .index a:hover,
+  .index a[aria-current] {
+    color: var(--petal);
+  }
+  .index a[aria-current]::after {
+    content: '';
+    display: inline-block;
+    width: 18px;
+    height: 1px;
+    margin-left: 8px;
+    vertical-align: middle;
+    background: currentColor;
+  }
+  .maps a:hover,
+  .outline:hover {
+    background: var(--sheet);
+  }
+  .dock {
+    display: none;
+  }
+  .closing {
+    padding: 168px 0 80px;
+  }
+}
+/* 차례와 편지가 겹치는 폭에서는 차례를 뺀다. */
+@media (min-width: 1024px) and (max-width: 1319px) {
+  .index {
+    display: none;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1099px) {
+  .letter {
+    width: 380px;
+  }
+}
+
+/* 사진이 천천히 떠오른다. */
+@keyframes develop {
+  from {
+    filter: brightness(1.7) contrast(0.35) saturate(0.2);
+    opacity: 0.2;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :global(html):has(.page) {
+    scroll-behavior: smooth;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .coverPhoto img,
+  .print img {
+    animation: none !important;
+    transition: none;
+  }
+}

@@ -1,0 +1,56 @@
+<!doctype html>
+<!-- 공유 이미지의 원본. 이름, 날짜, 사진을 고친 뒤 1200×630 화면으로 열어 찍어서 public/og.png 에 저장한다. -->
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../../src/app/fonts/maruburi.css" />
+<style>
+  @font-face {
+    font-family: "Libre Caslon Display";
+    src: url("../../node_modules/@fontsource/libre-caslon-display/files/libre-caslon-display-latin-400-normal.woff2");
+  }
+  @font-face {
+    font-family: "Libre Caslon Text";
+    font-style: italic;
+    src: url("../../node_modules/@fontsource/libre-caslon-text/files/libre-caslon-text-latin-400-italic.woff2");
+  }
+  body {
+    display: grid;
+    grid-template-columns: 548px 1fr;
+    width: 1200px;
+    height: 630px;
+    margin: 0;
+    overflow: hidden;
+    background: #f3eee3;
+    color: #2a2622;
+  }
+  .photo {
+    margin: 34px 0 34px 44px;
+    border: 9px solid #fcfaf4;
+    background: url("../../public/site/cover.webp") 50% 88% / cover;
+    box-shadow:
+      0 0 0 1px rgb(74 60 40 / 0.06),
+      0 24px 44px -20px rgb(74 60 40 / 0.45);
+  }
+  .text {
+    align-self: center;
+    padding-left: 84px;
+  }
+  h1 {
+    margin: 0;
+    font: 400 112px/1.02 "Libre Caslon Display";
+    letter-spacing: -0.03em;
+  }
+  h1 i {
+    display: block;
+    color: #96534b;
+    font: italic 400 100px/0.95 "Libre Caslon Text";
+  }
+  p {
+    margin: 38px 0 0;
+    font: 300 27px/1.65 "Maru Buri";
+  }
+</style>
+<div class="photo"></div>
+<div class="text">
+  <h1>Yunjae<i>&amp;</i>Seoha</h1>
+  <p>5월 22일 토요일 오후 2시<br />아이보리 온실</p>
+</div>
