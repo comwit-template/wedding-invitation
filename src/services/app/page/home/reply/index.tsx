@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
-import { dayLabel, siteCopy, today } from '@/lib/site'
+import { fullDayLabel, today } from '@/lib/site'
 import { sampleSite } from '@/lib/site-mode'
 import { Picture, SectionTitle, useContent } from '@/services/app/_components'
 import { useReply } from '@/services/app/state/reply'
@@ -31,8 +31,19 @@ export function ReplySection() {
       {content.photo ? (
         <Picture photo={content.photo} alt="" className={styles.scene} />
       ) : null}
-      <SectionTitle>{content.title}</SectionTitle>
-      {content.note && isOpen ? <p className={styles.body}>{content.note}</p> : null}
+      <div id="reply-start" className={card.start}>
+        <SectionTitle>{showsSent ? '내 답장' : isOpen ? content.title : '참석 답장 마감'}</SectionTitle>
+        {isOpen && !showsSent ? (
+          <>
+            {content.note ? <p className={styles.body}>{content.note}</p> : null}
+            {today() <= content.until ? (
+              <p className={card.small}>
+                {fullDayLabel(content.until)}까지 같은 브라우저에서 답장을 수정할 수 있습니다.
+              </p>
+            ) : null}
+          </>
+        ) : null}
+      </div>
       <div className={card.card} aria-busy={!reply.isReady}>
         {showsSent ? (
           <ReplySent sent={reply.sent!} canEdit={isOpen} />
@@ -41,9 +52,9 @@ export function ReplySection() {
           <ReplyForm key={reply.isEditing ? 'edit' : 'new'} sent={reply.sent} />
         ) : (
           <p className={card.closed}>
-            {siteCopy.sections.reply}은 {dayLabel(content.until)}까지 받았어요.
+            {fullDayLabel(content.until)}에 참석 답장을 마감했습니다.
             <br />
-            전화로 알려 주세요.
+            변경 사항은 전화로 알려 주세요.
           </p>
         )}
       </div>

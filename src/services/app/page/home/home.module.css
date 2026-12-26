@@ -33,7 +33,8 @@
   align-items: center;
   justify-content: space-between;
   min-height: 100svh;
-  padding: max(26px, env(safe-area-inset-top)) 0 38px;
+  gap: 18px;
+  padding: max(20px, env(safe-area-inset-top)) 0 max(26px, env(safe-area-inset-bottom));
   text-align: center;
 }
 .mark {
@@ -43,8 +44,8 @@
   font-style: italic;
 }
 .coverPhoto {
-  /* 화면의 60% 안에서 3:4 */
-  width: min(100% - 8px, 60svh * 0.75);
+  /* 날짜와 답장 버튼까지 첫 화면에 함께 둔다. */
+  width: min(100% - 8px, 52svh * 0.75);
   padding: 9px;
   background: var(--sheet);
   box-shadow:
@@ -77,9 +78,22 @@
 }
 .when {
   margin-top: 14px;
-  color: var(--letter-quiet);
-  font-size: 15px;
+  font-size: clamp(16px, 4.5vw, 19px);
   line-height: 1.75;
+  text-wrap: balance;
+}
+.respond {
+  display: inline-grid;
+  place-items: center;
+  margin-top: 20px;
+  min-height: 50px;
+  padding: 0 32px;
+  background: var(--letter-ink);
+  color: var(--sheet);
+  font-size: 17px;
+}
+.respond:hover {
+  background: #463f38;
 }
 
 /* 읽는 글 */
@@ -351,11 +365,6 @@
   font-size: 17px;
   cursor: pointer;
 }
-.sample {
-  margin-top: 10px;
-  color: var(--letter-quiet);
-  font-size: 14px;
-}
 
 /* 휴대폰 아래 줄 */
 .dock {
@@ -400,7 +409,7 @@
 
 @media (min-width: 700px) and (max-width: 1023px) {
   .coverPhoto {
-    width: min(100%, 60svh * 0.75);
+    width: min(100%, 52svh * 0.75);
   }
 }
 
@@ -454,8 +463,7 @@
     display: none;
   }
   .cover {
-    height: 100dvh;
-    min-height: 560px;
+    min-height: max(560px, 100dvh);
     align-items: flex-start;
     padding: 36px 0 34px;
     text-align: left;
@@ -474,8 +482,8 @@
     line-height: 0.95;
   }
   .when {
-    margin-top: 34px;
-    font-size: 16px;
+    margin-top: 30px;
+    font-size: 21px;
   }
   .section {
     padding-top: 168px;

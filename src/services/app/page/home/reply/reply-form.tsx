@@ -34,7 +34,7 @@ export function ReplyForm({ sent }: { sent: ReplyView | null }) {
   const { hosts, reply: content } = useContent()
   const { askMeals } = content
   const [answers, setAnswers] = useState<Answers>(
-    sent ?? { attending: null, party: null, meals: null },
+    sent?.attending ? sent : { attending: sent?.attending ?? null, party: null, meals: null },
   )
   /** 다 채운 뒤에도 빈칸을 누르면 그 질문을 다시 연다. */
   const [reopened, setReopened] = useState<Blank | null>(null)
@@ -143,9 +143,9 @@ export function ReplyForm({ sent }: { sent: ReplyView | null }) {
               bare
               value={name}
               maxLength={20}
-              placeholder="이름"
+              placeholder={sampleSite ? '이름 (가명)' : '이름'}
               aria-label="이름"
-              autoComplete="name"
+              autoComplete={sampleSite ? 'off' : 'name'}
               onChange={(event) => {
                 setName(event.target.value)
                 setError(null)
@@ -161,27 +161,30 @@ export function ReplyForm({ sent }: { sent: ReplyView | null }) {
                 setError(null)
               }}
             />
-            {consent.label}
+            {sampleSite ? '답장 저장에 동의합니다' : consent.label}
           </label>
-          <dl className={card.consent}>
-            {[...consent.rows, [consent.until, fullDayLabel(content.deleteAfter)]].map(
-              ([label, value]) => (
-                <div key={label}>
-                  <dt>{label}</dt>
-                  <dd>{value}</dd>
-                </div>
-              ),
-            )}
-          </dl>
-          <p className={card.small}>{consent.note}</p>
+          {sampleSite ? (
+            <p className={card.small}>
+              답장은 이 브라우저에만 저장합니다. 신랑·신부에게 보내지 않습니다.
+            </p>
+          ) : (
+            <>
+              <dl className={card.consent}>
+                {[...consent.rows, [consent.until, fullDayLabel(content.deleteAfter)]].map(
+                  ([label, value]) => (
+                    <div key={label}>
+                      <dt>{label}</dt>
+                      <dd>{value}</dd>
+                    </div>
+                  ),
+                )}
+              </dl>
+              <p className={card.small}>{consent.note}</p>
+            </>
+          )}
           {(error ?? reply.error) ? (
             <p role="alert" className={card.error}>
               {error ?? reply.error}
-            </p>
-          ) : null}
-          {sampleSite ? (
-            <p className={card.small}>
-              견본 초대장이에요. 답장은 이 브라우저에만 남고 실제로 전해지지 않아요.
             </p>
           ) : null}
           <Button
@@ -191,7 +194,9 @@ export function ReplyForm({ sent }: { sent: ReplyView | null }) {
             className={card.send}
             disabled={reply.isSending}
           >
-            {reply.isSending ? '보내는 중…' : isEdit ? '고친 답장 보내기' : '답장 보내기'}
+            {sampleSite
+              ? isEdit ? '수정한 답장 저장하기' : '답장 저장하기'
+              : reply.isSending ? '보내는 중…' : isEdit ? '수정한 답장 보내기' : '답장 보내기'}
           </Button>
         </div>
       ) : null}
@@ -202,7 +207,7 @@ export function ReplyForm({ sent }: { sent: ReplyView | null }) {
           className={card.textButton}
           onClick={() => reply.actions.edit(false)}
         >
-          고치지 않고 닫기
+          수정 취소
         </Button>
       ) : null}
     </form>

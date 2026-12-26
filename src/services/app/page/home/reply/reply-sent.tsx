@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react'
 import { Button } from '@/lib/components/ui/button'
 import { copyText } from '@/lib/copy-text'
-import { dayLabel, sideLabel, type ReplyView } from '@/lib/site'
+import { fullDayLabel, sideLabel, type ReplyView } from '@/lib/site'
 import { sampleSite } from '@/lib/site-mode'
 import { useContent } from '@/services/app/_components'
 import { useReply } from '@/services/app/state/reply'
@@ -29,7 +29,7 @@ export function ReplySent({ sent, canEdit }: { sent: ReplyView; canEdit: boolean
     <div ref={box} tabIndex={-1} className={card.sent} data-fresh={isFresh}>
       <img src="/petal.webp" width={160} height={160} alt="" className={card.petal} />
       <p role="status" className={card.small}>
-        {sampleSite ? '이렇게 전해져요' : '답장을 받았어요'}
+        {sampleSite ? '브라우저에 저장했습니다' : '답장을 받았습니다'}
       </p>
       <Sentence answers={sent} askMeals={content.askMeals} />
       <p className={card.from}>
@@ -43,7 +43,7 @@ export function ReplySent({ sent, canEdit }: { sent: ReplyView; canEdit: boolean
           className={card.edit}
           onClick={() => reply.actions.edit(true)}
         >
-          답장 고치기
+          답장 수정하기
         </Button>
       ) : null}
       <div className={card.links}>
@@ -54,11 +54,11 @@ export function ReplySent({ sent, canEdit }: { sent: ReplyView; canEdit: boolean
             onClick={() =>
               copyText(
                 `${location.origin}${location.pathname}#reply=${reply.token}`,
-                '고치는 주소를 복사했어요. 이 주소로는 누구나 고칠 수 있어요.',
+                '수정 링크를 복사했습니다. 링크를 아는 사람은 누구나 답장을 수정할 수 있습니다.',
               )
             }
           >
-            고치는 주소 복사
+            수정 링크 복사
           </Button>
         ) : null}
         <Button variant="plain" size="none" onClick={() => reply.actions.withdraw()}>
@@ -67,8 +67,10 @@ export function ReplySent({ sent, canEdit }: { sent: ReplyView; canEdit: boolean
       </div>
       <p className={card.small}>
         {sampleSite
-          ? '견본 초대장이라 이 브라우저에만 남아 있어요.'
-          : `${dayLabel(content.until)}까지 이 휴대폰에서 다시 열어 고칠 수 있어요.`}
+          ? '신랑·신부에게 답장을 보내지 않았습니다.'
+          : canEdit
+            ? `${fullDayLabel(content.until)}까지 같은 브라우저에서 답장을 수정할 수 있습니다.`
+            : '수정 기한이 지났습니다. 변경 사항은 전화로 알려 주세요.'}
       </p>
     </div>
   )

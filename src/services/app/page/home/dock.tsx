@@ -1,8 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import Link from 'next/link'
-import { dayLabel, isOn, timeLabel, today, type SectionKind } from '@/lib/site'
+import { dayLabel, isOn, siteCopy, timeLabel, today, type SectionKind } from '@/lib/site'
 import { sampleSite } from '@/lib/site-mode'
 import { useContent } from '@/services/app/_components'
 import { useReply } from '@/services/app/state/reply'
@@ -30,7 +29,7 @@ export function Dock({ current }: { current: SectionKind | null }) {
         {timeLabel(content.event.time)}
       </p>
       {reply.sent || isOpen ? (
-        <Link href="#reply">{reply.sent ? '내 답장 보기' : '참석 답장'}</Link>
+        <a href="#reply-start">{reply.sent ? '내 답장 보기' : siteCopy.reply.action}</a>
       ) : null}
     </div>
   )

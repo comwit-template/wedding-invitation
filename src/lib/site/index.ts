@@ -109,7 +109,7 @@ export const isOn = (content: SiteContent, kind: SectionKind) =>
 
 /** 예: 윤재 & 서하 */
 export const hostTitles = (hosts: Host[]) => hosts.map(({ title }) => title).join(' & ')
-/** 예: 신랑측. 한 사람이면 고를 필요가 없다. */
+/** 예: 신랑 측. 한 사람이면 고를 필요가 없다. */
 export const sideLabel = (host: Host | undefined) =>
   host ? (host.role || host.name) + siteCopy.sideSuffix : ''
 
@@ -122,21 +122,21 @@ export const PARTY_LIMIT = 8
 export const replySchema = z
   .object({
     attending: z.boolean('오실 수 있는지 골라 주세요.'),
-    party: z.number('몇 분인지 골라 주세요.').int().min(0).max(PARTY_LIMIT),
-    meals: z.number('식사하실 분을 골라 주세요.').int().min(0).max(PARTY_LIMIT),
+    party: z.number('본인을 포함한 참석 인원을 선택해 주세요.').int().min(0).max(PARTY_LIMIT),
+    meals: z.number('식사 인원을 선택해 주세요.').int().min(0).max(PARTY_LIMIT),
     /** 초대한 사람의 차례(0, 1). */
-    side: z.number('어느 쪽 손님인지 골라 주세요.').int().min(0).max(1),
+    side: z.number('초대한 쪽을 선택해 주세요.').int().min(0).max(1),
     name: z.string().trim().min(1, '이름을 적어 주세요.').max(20, '20자까지 쓸 수 있어요.'),
-    agreed: z.literal(true, '동의가 필요해요.'),
+    agreed: z.literal(true, '답장을 남기려면 동의가 필요합니다.'),
   })
   .transform((reply) => (reply.attending ? reply : { ...reply, party: 0, meals: 0 }))
   .refine((reply) => !reply.attending || reply.party > 0, {
     path: ['party'],
-    message: '몇 분인지 골라 주세요.',
+    message: '본인을 포함한 참석 인원을 선택해 주세요.',
   })
   .refine((reply) => reply.meals <= reply.party, {
     path: ['meals'],
-    message: '식사 인원이 오시는 인원보다 많아요.',
+    message: '식사 인원은 참석 인원을 넘을 수 없습니다.',
   })
 export type ReplyInput = z.infer<typeof replySchema>
 /** 다시 열었을 때 보여 주는 답장. */

@@ -32,6 +32,7 @@ export function Sentence({
   onOpen?(blank: Blank): void
 }) {
   const alone = answers.party === 1
+  const partyEnding = askMeals ? (alone ? party.alone[2] : party.after) : alone ? ' 갈게요' : '이 갈게요'
   const blank = (name: Blank, text: string | null, question: string) =>
     onOpen ? (
       <Button
@@ -42,7 +43,10 @@ export function Sentence({
         aria-current={current === name ? 'step' : undefined}
         aria-label={`${question} ${text ?? '아직 안 골랐어요'}`}
         // 앞을 고르지 않고 뒤부터 열 수는 없다.
-        disabled={name !== 'attending' && answers.attending === null}
+        disabled={
+          (name === 'meals' && answers.party === null) ||
+          (name === 'party' && answers.attending === null)
+        }
         onClick={() => onOpen(name)}
       >
         {text ?? '\u00a0'}
@@ -65,14 +69,18 @@ export function Sentence({
                 alone ? party.alone[1] : answered.people(answers.party),
                 party.question,
               )}
-              {alone ? party.alone[2] : party.after}
+              {partyEnding}
             </span>
           </p>
           {askMeals ? (
             <p>
               {meals.before}{' '}
               <span>
-                {blank('meals', answered.meals(answers.meals), meals.question)}
+                {blank(
+                  'meals',
+                  answers.meals === 0 ? meals.decline : answered.meals(answers.meals),
+                  meals.question,
+                )}
                 {answers.meals === 0 ? '' : meals.after}
               </span>
             </p>

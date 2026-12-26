@@ -1,4 +1,7 @@
 /* 청첩장에 함께 넣어 보내는 답장 카드 */
+.start {
+  scroll-margin-top: 44px;
+}
 .card {
   position: relative;
   margin: 32px -4px 0;

@@ -40,7 +40,7 @@ export const Replied: Story = {
       expect.objectContaining({ attending: true, party: 3, meals: 2, name: '김하객' }),
       null,
     )
-    await expect(await canvas.findByRole('button', { name: '답장 고치기' })).toBeVisible()
+    await expect(await canvas.findByRole('button', { name: '답장 수정하기' })).toBeVisible()
   },
 }
 export const Closed: Story = {

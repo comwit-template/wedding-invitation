@@ -74,8 +74,8 @@ it('관리자에서 오는 사람만 인원과 식사를 합친다', async () =>
   const { summary, items } = await list()
   expect(summary).toMatchObject({ party: 5, meals: 4, coming: 2, declined: 1 })
   expect(summary.sides).toEqual([
-    { label: '신랑측', party: 3, meals: 2 },
-    { label: '신부측', party: 2, meals: 2 },
+    { label: '신랑 측', party: 3, meals: 2 },
+    { label: '신부 측', party: 2, meals: 2 },
   ])
   expect(items.find(({ name }) => name === '박하객')).toMatchObject({ party: 0, meals: 0 })
   expect((await adminReply.findAll({ attending: false }, page)).total).toBe(1)
@@ -95,7 +95,7 @@ it('마감이 지나거나 구간을 끄면 받지 않는다', async () => {
   vi.setSystemTime(new Date('2027-05-08T14:59:00Z'))
   await reply.send({ ...input, party: 2, meals: 2 }, token)
   vi.setSystemTime(new Date('2027-05-08T15:00:00Z'))
-  await expect(reply.send(input, token)).rejects.toThrow('지났어요')
+  await expect(reply.send(input, token)).rejects.toThrow('마감했습니다')
   expect(await reply.find(token)).toMatchObject({ party: 2 })
 
   vi.setSystemTime(new Date('2027-04-01T03:00:00Z'))
@@ -103,7 +103,7 @@ it('마감이 지나거나 구간을 끄면 받지 않는다', async () => {
     ...content,
     sections: content.sections.map((item) => (item.kind === 'reply' ? { ...item, on: false } : item)),
   })
-  await expect(reply.send(input, null)).rejects.toThrow('받지 않아요')
+  await expect(reply.send(input, null)).rejects.toThrow('받지 않습니다')
 })
 
 it('지우기로 약속한 날이 지나면 초대장을 열 때 하객 정보가 모두 사라진다', async () => {
@@ -121,7 +121,7 @@ it('잘못된 답과 한꺼번에 몰리는 장난 답장을 막는다', async (
     await expect(reply.send({ ...input, ...wrong } as ReplyInput, null)).rejects.toThrow('다시 확인')
   const { token } = await reply.send(input, null)
   vi.spyOn(replyRepository, 'countSince').mockResolvedValue(300)
-  await expect(reply.send(input, null)).rejects.toThrow('몰렸어요')
+  await expect(reply.send(input, null)).rejects.toThrow('몰렸습니다')
   // 이미 보낸 사람은 그때도 고칠 수 있다.
   await reply.send({ ...input, party: 2 }, token)
 })

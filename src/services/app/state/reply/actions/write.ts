@@ -70,7 +70,7 @@ export const writeActions = action<ReplyActions>(({ state }) => {
         this.model.isEditing = false
       } catch (error) {
         this.model.error =
-          error instanceof Error ? error.message : '답장을 보내지 못했어요. 다시 눌러 주세요.'
+          error instanceof Error ? error.message : '답장을 보내지 못했습니다. 잠시 후 다시 시도해 주세요.'
       } finally {
         this.model.isSending = false
       }
@@ -81,7 +81,7 @@ export const writeActions = action<ReplyActions>(({ state }) => {
       if (!token) return
       const confirmed = await popup.confirm({
         title: '답장을 지울까요?',
-        description: '이름과 참석 정보가 모두 지워져요. 다시 보내실 수도 있어요.',
+        description: '이름과 참석 정보를 모두 삭제합니다.',
         confirmText: '지우기',
         destructive: true,
       })
@@ -89,7 +89,7 @@ export const writeActions = action<ReplyActions>(({ state }) => {
       try {
         await replyApi.withdraw(token)
       } catch {
-        toast.error('지우지 못했어요. 잠시 뒤에 다시 눌러 주세요.')
+        toast.error('답장을 지우지 못했습니다. 잠시 후 다시 시도해 주세요.')
         return
       }
       keepToken(null)
